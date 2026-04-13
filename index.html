@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Інтерактивний урок: Системний аналіз та методології програмування</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Шапка */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        /* Панель учасників */
+        .participants-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .participants-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .participants-count {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .participants-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            min-height: 50px;
+        }
+
+        .participant {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            animation: popIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .participant::before {
+            content: '👤';
+        }
+
+        .join-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #ddd;
+        }
+
+        .join-form {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .join-form input {
+            padding: 12px 20px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            font-size: 1em;
+            outline: none;
+            min-width: 250px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        /* Навігація уроку */
+        .lesson-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .nav-btn.completed::after {
+            content: '✓';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #38ef7d;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Контент уроку */
+        .lesson-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            min-height: 500px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Системний аналіз - інтерактивна схема */
+        .system-wheel {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .wheel-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .wheel-item:hover {
+            transform: scale(1.05);
+            border-color: #667eea;
+        }
+
+        .wheel-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .wheel-detail {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .wheel-detail.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Парадигми - таби з кодом */
+        .paradigm-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .paradigm-tab {
+            padding: 12px 25px;
+            border: 2px solid #667eea;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .paradigm-tab:hover, .paradigm-tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Consolas', monospace;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #444;
+        }
+
+        .run-btn {
+            background: #38ef7d;
+            color: #1e1e1e;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .run-btn:hover {
+            background: #2dd868;
+        }
+
+        .output {
+            background: #2d2d2d;
+            color: #4ec9b0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-family: monospace;
+            min-height: 50px;
+        }
+
+        /* Інтерактивні картки */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            border: 3px solid transparent;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .card.correct {
+            border-color: #38ef7d;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .card.wrong {
+            border-color: #f45c43;
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        /* Гра сортування */
+        .sorting-game {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .drop-zone {
+            background: #f8f9fa;
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 200px;
+        }
+
+        .drop-zone h3 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .draggable-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .draggable {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid #667eea;
+            cursor: move;
+            transition: all 0.3s;
+        }
+
+        .draggable:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .draggable.dragging {
+            opacity: 0.5;
+        }
+
+        /* Прогрес */
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        /* Чат/обговорення */
+        .discussion-box {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .message {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .message-author {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        /* Адаптивність */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8em; }
+            .system-wheel { grid-template-columns: 1fr; }
+            .sorting-game { grid-template-columns: 1fr; }
+            .lesson-content { padding: 20px; }
+        }
+
+        /* Снігопад для настрою */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        /* Підказки */
+        .hint-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-left: 5px solid #e17055;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .hint-box::before {
+            content: '💡 ';
+        }
+
+        /* Таймер */
+        .timer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="timer" id="timer">⏱️ 45:00</div>
+
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <h1>🚀 Системний аналіз та методології програмування</h1>
+            <p>Інтерактивний урок для 11 класу | Інформатика</p>
+        </div>
+
+        <!-- Панель учасників -->
+        <div class="participants-panel">
+            <div class="participants-header">
+                <h3>👥 Учасники уроку</h3>
+                <span class="participants-count" id="count">0 учнів</span>
+            </div>
+            <div class="participants-list" id="participantsList">
+                <!-- Тут з'являються учні -->
+            </div>
+            <div class="join-section">
+                <div class="join-form">
+                    <input type="text" id="studentName" placeholder="Введіть ваше ім'я..." maxlength="20">
+                    <button class="btn btn-primary" onclick="joinLesson()">Приєднатися до уроку</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Навігація -->
+        <div class="lesson-nav">
+            <button class="nav-btn active" onclick="showSection(0)" id="nav-0">🎯 Початок</button>
+            <button class="nav-btn" onclick="showSection(1)" id="nav-1">🌱 Системний аналіз</button>
+            <button class="nav-btn" onclick="showSection(2)" id="nav-2">☀️ Парадигми</button>
+            <button class="nav-btn" onclick="showSection(3)" id="nav-3">🍂 Методології</button>
+            <button class="nav-btn" onclick="showSection(4)" id="nav-4">❄️ Життєвий цикл</button>
+            <button class="nav-btn" onclick="showSection(5)" id="nav-5">🎮 Гра</button>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+
+        <!-- Контент -->
+        <div class="lesson-content">
+            <!-- Секція 0: Вступ -->
+            <div class="section active" id="section-0">
+                <h2>🎯 Історія-загадка: Чому вибухнула ракета?</h2>
+                <div style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); padding: 30px; border-radius: 20px; margin: 20px 0;">
+                    <p style="font-size: 1.2em; line-height: 1.8;">
+                        📅 <strong>1996 рік.</strong> Європейська ракета-носій <strong>«Аріан-5»</strong> вибухла через 40 секунд після старту.<br><br>
+                        💰 Збиток: <strong>370 мільйонів доларів</strong><br>
+                        🔍 Причина: <strong>Одна маленька помилка в старому коді</strong>, який скопіювали з попередньої моделі<br><br>
+                        Ракета була надто швидкою, а програма не розраховувала на таку швидкість...
+                    </p>
+                </div>
+                
+                <div class="hint-box">
+                    <strong>Питання для обговорення:</strong> Чому сталася катастрофа? Як це пов'язано з тим, як ви пишете програми?
+                </div>
+
+                <div class="discussion-box" id="discussion-0">
+                    <div class="message">
+                        <div class="message-author">👨‍🏫 Вчитель</div>
+                        <div>Подумайте: чого не вистачало інженерам? Напишіть у чат (коли приєднаєтесь)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Секція 1: Системний аналіз -->
+            <div class="section" id="section-1">
+                <h2>🌱 Системний підхід: 7 поглядів на систему</h2>
+                <p style="margin-bottom: 20px;">Натисніть на кожен елемент, щоб дізнатися більше:</p>
+                
+                <div class="system-wheel">
+                    <div class="wheel-item" onclick="showWheelDetail(0)">
+                        <div style="font-size: 2em;">🧩</div>
+                        <h4>Елементи</h4>
+                    </div>
+                    <div class="wheel-item" onclick="showWheelDetail(1)">
+                        <div style="font-size: 2em;">🔗</div>
+                        <h4>Структура</h4>
+                    </div>
+                    <div class="wheel-item" onclick="showWheelDetail(2)">
+                        <div style="font-size: 2em;">⚙️</div>
+                        <h4>Функції</h4>
+                    </div>
+                    <div class="wheel-item" onclick="showWheelDetail(3)">
+                        <div style="font-size: 2em;">🎯</div>
+                        <h4>Ціль</h4>
+                    </div>
+                    <div class="wheel-item" onclick="showWheelDetail(4)">
+                        <div style="font-size: 2em;">💎</div>
+                        <h4>Ресурси</h4>
+                    </div>
+                    <div class="wheel-item" onclick="showWheelDetail(5)">
+                        <div style="font-size: 2em;">🌐</div>
+                        <h4>Зв'язки</h4>
+                    </div>
+                    <div class="wheel-item" onclick="showWheelDetail(6)">
+                        <div style="font-size: 2em;">⏰</div>
+                        <h4>Розвиток</h4>
+                    </div>
+                    <div class="wheel-item" onclick="showWheelDetail(7)">
+                        <div style="font-size: 2em;">✨</div>
+                        <h4>Цілісність</h4>
+                    </div>
+                    <div class="wheel-item" onclick="startSystemTest()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <div style="font-size: 2em;">🎮</div>
+                        <h4>Тест!</h4>
+                    </div>
+                </div>
+
+                <div class="wheel-detail" id="wheel-0">
+                    <h4>🧩 Системно-елементний аспект</h4>
+                    <p><strong>Виявлення елементів, що складають систему.</strong></p>
+                    <p>Приклад: У бібліотеці — книги, полиці, комп'ютер, бібліотекар, читачі...</p>
+                </div>
+                <div class="wheel-detail" id="wheel-1">
+                    <h4>🔗 Системно-структурний аспект</h4>
+                    <p><strong>Вивчення внутрішніх зв'язків між елементами.</strong></p>
+                    <p>Приклад: Книги розташовані на полицях за алфавітом, комп'ютер підключений до бази даних...</p>
+                </div>
+                <div class="wheel-detail" id="wheel-2">
+                    <h4>⚙️ Системно-функціональний аспект</h4>
+                    <p><strong>Виявлення функцій системи.</strong></p>
+                    <p>Приклад: Бібліотека видає книги, приймає повернення, веде облік...</p>
+                </div>
+                <div class="wheel-detail" id="wheel-3">
+                    <h4>🎯 Системно-цільовий аспект</h4>
+                    <p><strong>Виявлення цілей і підцілей системи.</strong></p>
+                    <p>Приклад: Головна ціль — щоб учні читали більше книг. Підцілі — зручний пошук, швидке оформлення...</p>
+                </div>
+                <div class="wheel-detail" id="wheel-4">
+                    <h4>💎 Системно-ресурсний аспект</h4>
+                    <p><strong>Аналіз ресурсів, необхідних для функціонування.</strong></p>
+                    <p>Приклад: Приміщення, гроші на книги, зарплата бібліотекаря, електроенергія...</p>
+                </div>
+                <div class="wheel-detail" id="wheel-5">
+                    <h4>🌐 Системно-комунікаційний аспект</h4>
+                    <p><strong>Аналіз зовнішніх зв'язків з іншими системами.</strong></p>
+                    <p>Приклад: Зв'язок зі школою (отримання списків учнів), з видавництвами (замовлення книг)...</p>
+                </div>
+                <div class="wheel-detail" id="wheel-6">
+                    <h4>⏰ Системно-історичний аспект</h4>
+                    <p><strong>Вивчення виникнення та розвитку системи.</strong></p>
+                    <p>Приклад: Бібліотека відкрилася 50 років тому, спочатку була маленькою, потім комп'ютеризувалась...</p>
+                </div>
+                <div class="wheel-detail" id="wheel-7">
+                    <h4>✨ Системно-інтеграційний аспект</h4>
+                    <p><strong>Властивості системи, що забезпечують її цілісність.</strong></p>
+                    <p>Приклад: Бібліотека як ціле — це не просто купа книг, а місце знань. Ця "атмосфера" з'являється тільки коли все працює разом.</p>
+                </div>
+
+                <div id="system-test" style="display: none; margin-top: 30px;">
+                    <h3>🎮 Завдання: Проаналізуйте систему «YouTube»</h3>
+                    <div class="cards-container">
+                        <div class="card" onclick="selectCard(this, false)">
+                            <div class="card-icon">🎥</div>
+                            <h4>Відео</h4>
+                            <p>Елемент</p>
+                        </div>
+                        <div class="card" onclick="selectCard(this, true)">
+                            <div class="card-icon">👍</div>
+                            <h4>Лайки</h4>
+                            <p>Функція (взаємодія)</p>
+                        </div>
+                        <div class="card" onclick="selectCard(this, false)">
+                            <div class="card-icon">💰</div>
+                            <h4>Реклама</h4>
+                            <p>Ресурс (джерело доходу)</p>
+                        </div>
+                        <div class="card" onclick="selectCard(this, true)">
+                            <div class="card-icon">📊</div>
+                            <h4>Алгоритм рекомендацій</h4>
+                            <p>Структура (зв'язок)</p>
+                        </div>
+                    </div>
+                    <div id="test-result" style="text-align: center; font-size: 1.2em; margin-top: 20px;"></div>
+                </div>
+            </div>
+
+            <!-- Секція 2: Парадигми -->
+            <div class="section" id="section-2">
+                <h2>☀️ Парадигми програмування: 4 способи мислення</h2>
+                <p style="margin-bottom: 20px;">Аналогія: Як приготувати чай? Оберіть підхід:</p>
+
+                <div class="paradigm-tabs">
+                    <button class="paradigm-tab active" onclick="showParadigm(0)">🔧 Імперативна</button>
+                    <button class="paradigm-tab" onclick="showParadigm(1)">🧮 Функціональна</button>
+                    <button class="paradigm-tab" onclick="showParadigm(2)">🧠 Логічна</button>
+                    <button class="paradigm-tab" onclick="showParadigm(3)">🎨 ООП</button>
+                </div>
+
+                <div id="paradigm-0">
+                    <h3>🔧 Імперативна (наказова)</h3>
+                    <p>«Візьми чайник. Налий води. Постав на вогонь. Дочекайся закипання...»</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python (Імперативний стиль)</span>
+                            <button class="run-btn" onclick="runCode('imperative')">▶ Запустити</button>
+                        </div>
+                        <pre id="code-imperative"># Послідовність команд
+чайник = "порожній"
+вода = 0
+
+чайник = "з водою"  # Налили воду
+вода = 100          # Нагріли
+
+if вода >= 100:
+    print("✅ Вода закипіла!")
+    print("🍵 Чай готовий!")
+else:
+    print("⏳ Чекаємо...")</pre>
+                        <div class="output" id="output-imperative"></div>
+                    </div>
+                </div>
+
+                <div id="paradigm-1" style="display: none;">
+                    <h3>🧮 Функціональна</h3>
+                    <p>«Чай = зварити(вода, чайний_пакетик)» — описуємо результат, а не процес</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python (Функціональний стиль)</span>
+                            <button class="run-btn" onclick="runCode('functional')">▶ Запустити</button>
+                        </div>
+                        <pre id="code-functional"># Функції та їх композиція
+закипятити = lambda вода: 100
+заварити = lambda вода, пакетик: f"чай з {пакетик}"
+
+чай = заварити(закипятити(20), "зелений")
+print(f"🍵 {чай}")
+
+# Або коротше:
+числа = [1, 2, 3, 4, 5]
+сума = sum(map(lambda x: x ** 2, числа))
+print(f"📊 Сума квадратів: {сума}")</pre>
+                        <div class="output" id="output-functional"></div>
+                    </div>
+                </div>
+
+                <div id="paradigm-2" style="display: none;">
+                    <h3>🧠 Логічна</h3>
+                    <p>«Напій гарячий, якщо це чай АБО кава І температура > 80°»</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python (імітація логічного програмування)</span>
+                            <button class="run-btn" onclick="runCode('logical')">▶ Запустити</button>
+                        </div>
+                        <pre id="code-logical"># Логічні правила
+def гарячий(напій, температура):
+    return (напій in ["чай", "кава"]) and (температура > 80)
+
+# Запити до системи
+факти = [
+    ("чай", 90),
+    ("вода", 20),
+    ("кава", 85),
+    ("сік", 90)
+]
+
+for напій, темп in факти:
+    if гарячий(напій, темп):
+        print(f"🔥 {напій} ({темп}°) — гарячий напій")
+    else:
+        print(f"❄️ {напій} ({темп}°) — не гарячий")</pre>
+                        <div class="output" id="output-logical"></div>
+                    </div>
+                </div>
+
+                <div id="paradigm-3" style="display: none;">
+                    <h3>🎨 Об'єктно-орієнтована (ООП)</h3>
+                    <p>Об'єкт «Чайник» отримує повідомлення «закип'яти()» від об'єкта «Людина»</p>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Python (ООП)</span>
+                            <button class="run-btn" onclick="runCode('oop')">▶ Запустити</button>
+                        </div>
+                        <pre id="code-oop">class Чайник:
+    def __init__(self):
+        self.вода = 0
+        self.температура = 20
+    
+    def налити_воду(self, кількість):
+        self.вода = кількість
+        return f"💧 Налито {кількість}мл води"
+    
+    def нагріти(self):
+        self.температура = 100
+        return "🔥 Воду нагріто!"
+    
+    def статус(self):
+        if self.температура >= 100:
+            return "✅ Готовий до заварювання!"
+        return "⏳ Нагрівається..."
+
+# Створюємо об'єкт і взаємодіємо
+чайник = Чайник()
+print(чайник.налити_воду(500))
+print(чайник.нагріти())
+print(чайник.статус())</pre>
+                        <div class="output" id="output-oop"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Секція 3: Методології -->
+            <div class="section" id="section-3">
+                <h2>🍂 Методології розробки: Waterfall vs Agile</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0;">
+                    <div style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); padding: 25px; border-radius: 15px;">
+                        <h3>🌊 Waterfall (Водоспад)</h3>
+                        <ul style="margin: 15px 0; padding-left: 20px;">
+                            <li>Спочатку ідеальний план</li>
+                            <li>Потім дизайн</li>
+                            <li>Потім код</li>
+                            <li>В кінці — тестування</li>
+                        </ul>
+                        <p><strong>Проблема:</strong> Якщо помилились на початку — переробляти все!</p>
+                        <div style="background: white; padding: 10px; border-radius: 10px; margin-top: 15px;">
+                            <small>💡 Приклад: 2 місяці планування → 3 місяці дизайну → 4 місяці коду → директор каже «мені потрібне інше» 😱</small>
+                        </div>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); padding: 25px; border-radius: 15px;">
+                        <h3>🔄 Agile/UP (Гнучкий)</h3>
+                        <ul style="margin: 15px 0; padding-left: 20px;">
+                            <li>Робимо невеликими шматками</li>
+                            <li>Показуємо користувачеві</li>
+                            <li>Отримуємо відгук</li>
+                            <li>Вдосконалюємо</li>
+                        </ul>
+                        <p><strong>Перевага:</strong> Швидко бачимо результат, легко змінюємо!</p>
+                        <div style="background: white; padding: 10px; border-radius: 10px; margin-top: 15px;">
+                            <small>💡 Приклад: За тиждень — проста сторінка → показали → додали розклад → показали → додали фото ✅</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hint-box">
+                    <strong>Уніфікований процес (UP)</strong> — це «розумний» Agile з правилами:
+                    <ol>
+                        <li>Завжди думаємо про користувача (варіанти використання)</li>
+                        <li>Спочатку архітектура (скелет), потім деталі</li>
+                        <li>Робимо невеликими кроками (ітерації)</li>
+                    </ol>
+                </div>
+
+                <h3 style="margin-top: 30px;">🎯 Інтерактивне порівняння</h3>
+                <p>Куди краще підходить Agile? Оберіть варіанти:</p>
+                <div class="cards-container">
+                    <div class="card" onclick="toggleAgile(this, true)">
+                        <div class="card-icon">🚀</div>
+                        <h4>Стартап</h4>
+                        <p>Швидко треба перевірити ідею</p>
+                    </div>
+                    <div class="card" onclick="toggleAgile(this, false)">
+                        <div class="card-icon">✈️</div>
+                        <h4>Авіаційна система</h4>
+                        <p>Потрібна 100% надійність</p>
+                    </div>
+                    <div class="card" onclick="toggleAgile(this, true)">
+                        <div class="card-icon">📱</div>
+                        <h4>Мобільний додаток</h4>
+                        <p>Користувачі хочуть нові фічі</p>
+                    </div>
+                    <div class="card" onclick="toggleAgile(this, false)">
+                        <div class="card-icon">🏥</div>
+                        <h4>Програмне забезпечення для лікарень</h4>
+                        <p>Життя пацієнтів залежить від точності</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Секція 4: Життєвий цикл -->
+            <div class="section" id="section-4">
+                <h2>❄️ Життєвий цикл UP: 4 фази як пори року</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 30px 0;">
+                    <div style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); padding: 20px; border-radius: 15px; text-align: center; cursor: pointer;" onclick="showPhase(0)">
+                        <div style="font-size: 3em;">🌱</div>
+                        <h4>Inception</h4>
+                        <p>Зародження</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); padding: 20px; border-radius: 15px; text-align: center; cursor: pointer;" onclick="showPhase(1)">
+                        <div style="font-size: 3em;">📐</div>
+                        <h4>Elaboration</h4>
+                        <p>Розробка</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%); padding: 20px; border-radius: 15px; text-align: center; cursor: pointer;" onclick="showPhase(2)">
+                        <div style="font-size: 3em;">🏗️</div>
+                        <h4>Construction</h4>
+                        <p>Будівництво</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%); padding: 20px; border-radius: 15px; text-align: center; cursor: pointer;" onclick="showPhase(3)">
+                        <div style="font-size: 3em;">🚀</div>
+                        <h4>Transition</h4>
+                        <p>Впровадження</p>
+                    </div>
+                </div>
+
+                <div id="phase-details" style="background: #f8f9fa; padding: 25px; border-radius: 15px; margin-top: 20px;">
+                    <h3>🌱 Фаза Inception (Зародження)</h3>
+                    <p><strong>Що робимо:</strong> Перевіряємо, чи взагалі ідея має сенс</p>
+                    <ul>
+                        <li>Хто буде користувачами?</li>
+                        <li>Чи потрібно це ринку?</li>
+                        <li>Чи вистачить ресурсів?</li>
+                    </ul>
+                    <p><strong>Результат:</strong> Бізнес-план, приблизна оцінка</p>
+                </div>
+
+                <div class="hint-box" style="margin-top: 30px;">
+                    <strong>Пам'ятай:</strong> Кожна фаза складається з ітерацій (циклів). Не намагаємось зробити все ідеально з першого разу — робимо, перевіряємо, вдосконалюємо!
+                </div>
+            </div>
+
+            <!-- Секція 5: Гра -->
+            <div class="section" id="section-5">
+                <h2>🎮 Фінальна гра: Розподіли по поличках</h2>
+                <p>Перетягніть картки в правильні категорії:</p>
+
+                <div class="draggable-items" id="draggables">
+                    <div class="draggable" draggable="true" data-category="system">Визначаємо елементи системи</div>
+                    <div class="draggable" draggable="true" data-category="paradigm">Програма = об'єкти</div>
+                    <div class="draggable" draggable="true" data-category="method">Робимо невеликими кроками</div>
+                    <div class="draggable" draggable="true" data-category="phase">Створюємо прототип архітектури</div>
+                    <div class="draggable" draggable="true" data-category="paradigm">Описуємо послідовність дій</div>
+                    <div class="draggable" draggable="true" data-category="method">Плануємо все спочатку</div>
+                    <div class="draggable" draggable="true" data-category="system">Аналізуємо зовнішні зв'язки</div>
+                    <div class="draggable" draggable="true" data-category="phase">Здаємо готовий продукт</div>
+                </div>
+
+                <div class="sorting-game">
+                    <div class="drop-zone" data-accepts="system">
+                        <h3>🔵 Системний аналіз</h3>
+                        <div class="zone-content"></div>
+                    </div>
+                    <div class="drop-zone" data-accepts="paradigm">
+                        <h3>🟡 Парадигма</h3>
+                        <div class="zone-content"></div>
+                    </div>
+                    <div class="drop-zone" data-accepts="method">
+                        <h3>🟢 Методологія</h3>
+                        <div class="zone-content"></div>
+                    </div>
+                    <div class="drop-zone" data-accepts="phase">
+                        <h3>🔴 Фаза UP</h3>
+                        <div class="zone-content"></div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-success" onclick="checkSorting()">✅ Перевірити</button>
+                    <button class="btn btn-primary" onclick="resetSorting()">🔄 Скинути</button>
+                </div>
+
+                <div id="game-result" style="text-align: center; margin-top: 20px; font-size: 1.3em;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === УЧАСНИКИ ===
+        let participants = [];
+        let currentUser = null;
+
+        function joinLesson() {
+            const nameInput = document.getElementById('studentName');
+            const name = nameInput.value.trim();
+            
+            if (!name) {
+                alert('Будь ласка, введіть ваше ім\'я!');
+                return;
+            }
+            
+            if (participants.find(p => p.name === name)) {
+                alert('Це ім\'я вже зайнято!');
+                return;
+            }
+            
+            currentUser = { name: name, joined: new Date() };
+            participants.push(currentUser);
+            
+            updateParticipantsList();
+            nameInput.value = '';
+            
+            // Додаємо повідомлення в чат
+            addMessage('👋 Система', `${name} приєднався до уроку!`);
+            
+            // Зберігаємо в localStorage для "багатокористувацького" ефекту
+            localStorage.setItem('lesson_participants', JSON.stringify(participants));
+        }
+
+        function updateParticipantsList() {
+            const list = document.getElementById('participantsList');
+            const count = document.getElementById('count');
+            
+            list.innerHTML = '';
+            participants.forEach(p => {
+                const div = document.createElement('div');
+                div.className = 'participant';
+                div.textContent = p.name;
+                list.appendChild(div);
+            });
+            
+            count.textContent = `${participants.length} учнів`;
+        }
+
+        function addMessage(author, text) {
+            const discussions = document.querySelectorAll('.discussion-box');
+            discussions.forEach(box => {
+                const msg = document.createElement('div');
+                msg.className = 'message';
+                msg.innerHTML = `<div class="message-author">${author}</div><div>${text}</div>`;
+                box.appendChild(msg);
+                box.scrollTop = box.scrollHeight;
+            });
+        }
+
+        // Симуляція інших учнів (для демонстрації)
+        function simulateOtherStudents() {
+            const names = ['Анна', 'Максим', 'Софія', 'Артем', 'Вікторія'];
+            let index = 0;
+            
+            setInterval(() => {
+                if (index < names.length && Math.random() > 0.7) {
+                    const name = names[index++];
+                    if (!participants.find(p => p.name === name)) {
+                        participants.push({ name: name, joined: new Date() });
+                        updateParticipantsList();
+                        addMessage('👋 Система', `${name} приєднався до уроку!`);
+                    }
+                }
+            }, 5000);
+        }
+
+        // === НАВІГАЦІЯ ===
+        let currentSection = 0;
+        const totalSections = 6;
+
+        function showSection(index) {
+            // Ховаємо всі секції
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            // Показуємо потрібну
+            document.getElementById(`section-${index}`).classList.add('active');
+            document.getElementById(`nav-${index}`).classList.add('active');
+            
+            // Позначаємо пройдені
+            for (let i = 0; i < index; i++) {
+                document.getElementById(`nav-${i}`).classList.add('completed');
+            }
+            
+            // Оновлюємо прогрес
+            currentSection = index;
+            const progress = ((index + 1) / totalSections) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+            
+            // Додаємо повідомлення в чат при переході
+            if (currentUser) {
+                const sections = ['Початок', 'Системний аналіз', 'Парадигми', 'Методології', 'Життєвий цикл', 'Гра'];
+                addMessage('📍 Система', `${currentUser.name} перейшов до розділу: ${sections[index]}`);
+            }
+        }
+
+        // === СИСТЕМНИЙ АНАЛІЗ ===
+        function showWheelDetail(index) {
+            // Ховаємо всі деталі
+            document.querySelectorAll('.wheel-detail').forEach(d => d.classList.remove('show'));
+            document.querySelectorAll('.wheel-item').forEach(i => i.classList.remove('active'));
+            
+            // Показуємо потрібну
+            document.getElementById(`wheel-${index}`).classList.add('show');
+            document.querySelectorAll('.wheel-item')[index].classList.add('active');
+        }
+
+        function startSystemTest() {
+            document.getElementById('system-test').style.display = 'block';
+            document.getElementById('system-test').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectCard(card, isCorrect) {
+            // Скидаємо попередній вибір
+            document.querySelectorAll('#system-test .card').forEach(c => {
+                c.classList.remove('selected', 'correct', 'wrong');
+            });
+            
+            card.classList.add('selected');
+            
+            setTimeout(() => {
+                if (isCorrect) {
+                    card.classList.add('correct');
+                    document.getElementById('test-result').innerHTML = '✅ Правильно! Це дійсно елемент системного аналізу.';
+                } else {
+                    card.classList.add('wrong');
+                    document.getElementById('test-result').innerHTML = '❌ Не зовсім. Подумайте ще: це радше елемент системи, а не аспект аналізу.';
+                }
+            }, 300);
+        }
+
+        // === ПАРАДИГМИ ===
+        function showParadigm(index) {
+            // Оновлюємо таби
+            document.querySelectorAll('.paradigm-tab').forEach((t, i) => {
+                t.classList.toggle('active', i === index);
+            });
+            
+            // Ховаємо всі контенти
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`paradigm-${i}`).style.display = i === index ? 'block' : 'none';
+            }
+        }
+
+        // === ВИКОНАННЯ КОДУ ===
+        function runCode(type) {
+            const output = document.getElementById(`output-${type}`);
+            output.innerHTML = '⏳ Виконання...';
+            
+            setTimeout(() => {
+                const results = {
+                    'imperative': '✅ Вода закипіла!\n🍵 Чай готовий!',
+                    'functional': '🍵 чай з зелений\n📊 Сума квадратів: 55',
+                    'logical': '🔥 чай (90°) — гарячий напій\n❄️ вода (20°) — не гарячий\n🔥 кава (85°) — гарячий напій\n❄️ сік (90°) — не гарячий',
+                    'oop': '💧 Налито 500мл води\n🔥 Воду нагріто!\n✅ Готовий до заварювання!'
+                };
+                output.textContent = results[type];
+            }, 800);
+        }
+
+        // === МЕТОДОЛОГІЇ ===
+        function toggleAgile(card, isAgile) {
+            card.classList.toggle('selected');
+            
+            const allSelected = document.querySelectorAll('#section-3 .card.selected');
+            if (allSelected.length === 4) {
+                setTimeout(() => {
+                    alert('💡 Правильна відповідь:\n🚀 Стартап та 📱 Мобільний додаток — Agile (швидкі зміни)\n✈️ Авіація та 🏥 Лікарні — Waterfall (надійність важливіша за швидкість)');
+                }, 300);
+            }
+        }
+
+        // === ЖИТТЄВИЙ ЦИКЛ ===
+        const phaseInfo = [
+            { title: '🌱 Inception (Зародження)', content: 'Перевіряємо ідею: хто користувачі? Чи потрібно це? Чи вистачить ресурсів? <br><strong>Результат:</strong> Бізнес-план' },
+            { title: '📐 Elaboration (Розробка)', content: 'Створюємо архітектуру, плануємо детально, зменшуємо ризики <br><strong>Результат:</strong> Прототип, детальний план' },
+            { title: '🏗️ Construction (Будівництво)', content: 'Пишемо код, тестуємо, додаємо функціональність <br><strong>Результат:</strong> Робочий продукт' },
+            { title: '🚀 Transition (Впровадження)', content: 'Бета-тестування, навчання користувачів, виправлення помилок <br><strong>Результат:</strong> Готовий до використання продукт' }
+        ];
+
+        function showPhase(index) {
+            const details = document.getElementById('phase-details');
+            const info = phaseInfo[index];
+            details.innerHTML = `<h3>${info.title}</h3><p>${info.content}</p>`;
+            details.style.animation = 'none';
+            setTimeout(() => details.style.animation = 'fadeIn 0.5s', 10);
+        }
+
+        // === ГРА СОРТУВАННЯ ===
+        let draggedElement = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const draggables = document.querySelectorAll('.draggable');
+            const dropZones = document.querySelectorAll('.drop-zone');
+
+            draggables.forEach(draggable => {
+                draggable.addEventListener('dragstart', (e) => {
+                    draggedElement = e.target;
+                    e.target.classList.add('dragging');
+                });
+
+                draggable.addEventListener('dragend', (e) => {
+                    e.target.classList.remove('dragging');
+                });
+            });
+
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    if (draggedElement) {
+                        const content = zone.querySelector('.zone-content');
+                        content.appendChild(draggedElement);
+                        draggedElement.style.margin = '5px';
+                    }
+                });
+            });
+
+            // Запускаємо симуляцію учнів
+            simulateOtherStudents();
+            
+            // Відновлюємо учасників з localStorage
+            const saved = localStorage.getItem('lesson_participants');
+            if (saved) {
+                participants = JSON.parse(saved);
+                updateParticipantsList();
+            }
+
+            // Таймер
+            startTimer();
+            
+            // Снігопад для настрою
+            createSnowflakes();
+        });
+
+        function checkSorting() {
+            const zones = document.querySelectorAll('.drop-zone');
+            let correct = 0;
+            let total = 0;
+
+            zones.forEach(zone => {
+                const expected = zone.dataset.accepts;
+                const items = zone.querySelectorAll('.draggable');
+                
+                items.forEach(item => {
+                    total++;
+                    if (item.dataset.category === expected) {
+                        correct++;
+                        item.style.background = '#38ef7d';
+                        item.style.color = 'white';
+                    } else {
+                        item.style.background = '#f45c43';
+                        item.style.color = 'white';
+                    }
+                });
+            });
+
+            const result = document.getElementById('game-result');
+            const percent = Math.round((correct / total) * 100) || 0;
+            
+            if (percent === 100) {
+                result.innerHTML = '🎉 Відмінно! Всі картки на правильних місцях!';
+                result.style.color = '#38ef7d';
+            } else if (percent >= 50) {
+                result.innerHTML = `🙂 Непогано! ${correct} з ${total} правильно. Спробуйте ще!`;
+                result.style.color = '#f39c12';
+            } else {
+                result.innerHTML = `😅 Потрібно ще попрактикуватись. ${correct} з ${total} правильно.`;
+                result.style.color = '#e74c3c';
+            }
+        }
+
+        function resetSorting() {
+            const container = document.getElementById('draggables');
+            const draggables = document.querySelectorAll('.draggable');
+            
+            draggables.forEach(d => {
+                d.style.background = 'white';
+                d.style.color = '#333';
+                container.appendChild(d);
+            });
+            
+            document.getElementById('game-result').innerHTML = '';
+        }
+
+        // === ТАЙМЕР ===
+        function startTimer() {
+            let minutes = 45;
+            let seconds = 0;
+            
+            setInterval(() => {
+                if (seconds > 0) {
+                    seconds--;
+                } else if (minutes > 0) {
+                    minutes--;
+                    seconds = 59;
+                }
+                
+                const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                document.getElementById('timer').textContent = `⏱️ ${display}`;
+                
+                if (minutes === 5 && seconds === 0) {
+                    alert('⚠️ Залишилось 5 хвилин до кінця уроку!');
+                }
+            }, 1000);
+        }
+
+        // === СНІГОПАД ===
+        function createSnowflakes() {
+            const symbols = ['❄️', '💻', '🚀', '⚡', '🎯'];
+            
+            setInterval(() => {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                flake.style.opacity = Math.random();
+                document.body.appendChild(flake);
+                
+                setTimeout(() => flake.remove(), 5000);
+            }, 300);
+        }
+
+        // === КЛАВІШАТУРНІ СКОРОЧЕННЯ ===
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentSection < totalSections - 1) {
+                showSection(currentSection + 1);
+            } else if (e.key === 'ArrowLeft' && currentSection > 0) {
+                showSection(currentSection - 1);
+            }
+        });
+    </script>
+</body>
+</html>
